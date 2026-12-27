@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="kh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>សន្ទស្សន៍កម្ដៅក្នុងដ្ឋានមាន់</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- COUNTER.DEV TRACKING SCRIPT -->
+<script src="https://cdn.counter.dev/script.js" data-id="830d6c21-daf1-46b7-a749-cc7673e7cc13" data-utcoffset="7"></script>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8;
+    --blue:#3b82f6; --green:#22c55e; --yellow:#eab308; --orange:#f97316; --red:#ef4444; --darkred:#7f1d1d;
+    --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0; line-height:1.55;
+    font-family:'Noto Sans Khmer','Khmer OS System','Khmer OS Battambang','Leelawadee UI',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--ink); padding:14px;
+  }
+  .wrap{max-width:480px; margin:0 auto;}
+
+  header{position:relative;
+    background:linear-gradient(135deg,#1e3a8a,#0f172a);
+    border:1px solid #334155;
+    color:#fff; padding:18px 16px; border-radius:var(--radius); box-shadow:var(--shadow);
+    text-align:left; margin-bottom:14px;}
+  header h1{margin:0 0 4px 0; font-size:20px; letter-spacing:.3px;}
+  header p{margin:0; font-size:12.5px; opacity:.7;}
+
+  .lang-toggle{position:absolute; top:12px; right:12px; display:flex; gap:2px;
+    background:#0f172a; border:1px solid #334155; border-radius:20px; padding:2px;}
+  .lang-toggle button{border:none; background:transparent; color:#94a3b8; cursor:pointer;
+    font-family:inherit; font-size:12px; font-weight:700; padding:4px 11px; border-radius:18px; transition:.2s;}
+  .lang-toggle button.active{background:#3b82f6; color:#fff;}
+
+  /* Ad Banner Styles */
+  .ad-banner {
+    display: block;
+    margin-bottom: 14px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid #334155;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    position: relative;
+  }
+  .ad-banner:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  .ad-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:18px; margin-bottom:14px; border:1px solid #334155; transition: background .5s, border-color .5s;}
+  .card h2{margin:0 0 14px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted);}
+
+  .field{margin-bottom:18px; --accent:var(--blue);}
+  .field:last-child{margin-bottom:0;}
+  .field.temp{--accent:#f97316;}
+  .field.rh  {--accent:#3b82f6;}
+  .field.vel {--accent:#14b8a6;}
+
+  .field .top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+  .field label{font-size:14px; font-weight:600; color:#cbd5e1; display:flex; align-items:center; gap:7px;}
+  .field label .em{font-size:17px;}
+  .field .val{font-size:15px; font-weight:700; color:var(--accent);
+    background:rgba(148,163,184,.12); padding:3px 12px; border-radius:20px; min-width:70px; text-align:center;
+    border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);}
+
+  .select-wrap{position:relative; margin-bottom:18px;}
+  .select-wrap label{display:block; font-size:14px; font-weight:600; color:#cbd5e1; margin-bottom:8px;}
+  .select-wrap label .em{font-size:17px; margin-right:5px;}
+  select#birdType{
+    width:100%; background:#0f172a; color:#f8fafc; border:1px solid #334155;
+    padding:12px 14px; border-radius:12px; font-size:15px; font-family:inherit; font-weight:600;
+    appearance:none; -webkit-appearance:none; -moz-appearance:none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; background-size: 12px auto;
+    cursor:pointer; outline:none; transition:border-color .2s;
+  }
+  select#birdType:focus{border-color:var(--blue);}
+  select#birdType option{background:#1e293b; color:#f8fafc; padding:10px;}
+
+  input[type=range]{width:100%; height:6px; -webkit-appearance:none; appearance:none;
+    background:#334155; border-radius:6px; outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none;
+    width:22px; height:22px; border-radius:50%; background:var(--accent);
+    border:3px solid var(--card); box-shadow:0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); cursor:pointer;}
+  input[type=range]::-moz-range-thumb{width:22px; height:22px; border-radius:50%;
+    background:var(--accent); border:3px solid var(--card); box-shadow:0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); cursor:pointer;}
+
+  .result{position:relative; overflow:hidden; transition: all .4s ease;}
+  .result .cond{font-size:24px; font-weight:800; margin:0 0 4px; display:flex; align-items:center; gap:8px;}
+  .result .num{font-size:13px; color:var(--muted); margin-bottom:16px;}
+  .result .num b{color:var(--ink);}
+  .advice{font-size:14px; margin:0 0 12px; color:#e2e8f0; line-height:1.6;}
+  .vent-note{font-size:13px; color:#94a3b8; background:#0f172a; border-radius:10px;
+    padding:10px 12px; margin-top:10px; border:1px solid #334155;}
+  .vent-note b{color:var(--green);}
+
+  .gauge{position:relative; height:16px; border-radius:10px; margin:18px 0 4px;
+    background:#0f172a; border:1px solid #334155; overflow:visible;}
+  .gauge-fill{position:absolute; top:0; left:0; height:100%; border-radius:10px;
+    background:linear-gradient(90deg, #3b82f6 0%, #22c55e 35%, #eab308 55%, #f97316 75%, #ef4444 90%, #7f1d1d 100%);
+    width:0%; transition: width .4s cubic-bezier(.4,0,.2,1); box-shadow: inset 0 0 10px rgba(255,255,255,.2);}
+  .gauge .marker{position:absolute; top:50%; transform:translate(-50%, -50%);
+    width:20px; height:20px; border-radius:50%; background:#fff; border:3px solid #fff;
+    box-shadow:0 0 15px 4px rgba(255,255,255,.8);
+    transition:left .4s cubic-bezier(.4,0,.2,1), background .4s, box-shadow .4s; z-index:2;}
+  
+  .gauge .labels {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 600;
+    width: 100%;
+  }
+
+  .warn{display:none; font-size:13px; background:#451a03; color:#fdba74;
+    border-radius:10px; padding:12px; margin-bottom:10px; border:1px solid #78350f;}
+  .warn.show{display:block;}
+
+  .warn-mech{display:none; font-size:13px; background:#422006; color:#fde047;
+    border-radius:10px; padding:12px; margin-bottom:10px; border:1px solid #713f12;}
+  .warn-mech.show{display:block;}
+
+  .tier-green{border-color:#22c55e; box-shadow:0 0 20px rgba(34,197,94,.15);}
+  .tier-green .marker{background:#22c55e; box-shadow:0 0 15px 4px rgba(34,197,94,.6); border-color:#22c55e;}
+  .tier-yellow{border-color:#eab308; box-shadow:0 0 20px rgba(234,179,8,.15);}
+  .tier-yellow .marker{background:#eab308; box-shadow:0 0 15px 4px rgba(234,179,8,.6); border-color:#eab308;}
+  .tier-orange{border-color:#f97316; box-shadow:0 0 25px rgba(249,115,22,.2);}
+  .tier-orange .marker{background:#f97316; box-shadow:0 0 15px 4px rgba(249,115,22,.6); border-color:#f97316;}
+  .tier-red{border-color:#ef4444; box-shadow:0 0 30px rgba(239,68,68,.3); animation:pulseHeat 1.5s infinite;}
+  .tier-red .marker{background:#fff; box-shadow:0 0 20px 6px rgba(239,68,68,.9); border-color:#ef4444;}
+  .tier-red .gauge-fill{filter:brightness(1.3);}
+  @keyframes pulseHeat {
+    0% { box-shadow:0 0 20px rgba(239,68,68,.3); background:rgba(239,68,68,.05); }
+    50% { box-shadow:0 0 40px rgba(239,68,68,.6); background:rgba(239,68,68,.15); }
+    100% { box-shadow:0 0 20px rgba(239,68,68,.3); background:rgba(239,68,68,.05); }
+  }
+
+  /* Footer Styles */
+  footer {
+    margin-top: 20px;
+    padding: 20px 10px 30px;
+    text-align: center;
+    border-top: 1px solid #1e293b;
+  }
+  .footer-formula{font-size:12px; color:var(--muted); margin:0 0 14px 0;}
+  .footer-formula code{background:#0f172a; padding:3px 8px; border-radius:6px; color:#e2e8f0; border:1px solid #334155;}
+  .footer-note {
+    font-size: 11px; 
+    color: #64748b; 
+    margin: 0 0 18px 0; 
+    line-height: 1.4;
+  }
+  .footer-credits {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+  }
+  .footer-credits .creator {
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  .footer-credits .heart {
+    color: #ef4444;
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  .footer-credits .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    color: #94a3b8;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .footer-credits .ai-badge .ai-icon {
+    font-size: 13px;
+  }
+  .footer-views {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 8px;
+  }
+  .footer-views .count {
+    font-weight: 700;
+    color: #e2e8f0;
+    min-width: 24px;
+  }
+  .footer-views .eye-icon {
+    font-size: 13px;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="lang-toggle">
+      <button id="btnKh" class="active">ខ្មែរ</button>
+      <button id="btnEn">EN</button>
+    </div>
+    <h1 id="appTitle">សន្ទស្សន៍កម្ដៅក្នុងដ្ឋានមាន់</h1>
+    <p id="appSub">🌡️ សីតុណ្ហភាព + 💧 សំណើម − 💨 ខ្យល់</p>
+  </header>
+
+  <!-- AD BANNER -->
+  <a href="https://tiktok.com/@roat.ag" target="_blank" rel="noopener noreferrer" class="ad-banner">
+    <img src="ads_roatag.png" alt="Follow Roat Ag on TikTok" />
+  </a>
+
+  <div class="card">
+    <h2 id="secConditions">ស្ថានភាពក្នុងដ្ឋាន</h2>
+    <div class="select-wrap">
+      <label for="birdType"><span class="em">🐔</span><span id="lblBirdType">ប្រភេទមាន់</span></label>
+      <select id="birdType">
+        <option value="broiler" id="optBroiler">មាន់សាច់ (Broiler)</option>
+        <option value="pullet" id="optPullet">មាន់ស្រីពង (Pullet)</option>
+        <option value="yellowBroiler" id="optYellowBroiler">មាន់បីសាសន៍ (Yellow Broiler)</option>
+      </select>
+    </div>
+    <div class="field temp">
+      <div class="top"><label for="temp"><span class="em">🌡️</span><span id="lblTemp">សីតុណ្ហភាព</span></label><span class="val" id="tempVal">28°C</span></div>
+      <input type="range" id="temp" min="10" max="45" step="0.5" value="28" />
+    </div>
+    <div class="field rh">
+      <div class="top"><label for="rh"><span class="em">💧</span><span id="lblRh">សំណើមធៀប</span></label><span class="val" id="rhVal">70%</span></div>
+      <input type="range" id="rh" min="20" max="100" step="1" value="70" />
+    </div>
+    <div class="field vel">
+      <div class="top"><label for="vel"><span class="em">💨</span><span id="lblVel">ល្បឿនខ្យល់</span></label><span class="val" id="velVal">0.5 m/s</span></div>
+      <input type="range" id="vel" min="0" max="7" step="0.1" value="0.5" />
+    </div>
+  </div>
+
+  <div id="coldWarn" class="warn"></div>
+  <div id="lowAirWarn" class="warn-mech"></div>
+
+  <div class="card result tier-yellow" id="resultCard">
+    <p class="cond" id="condText">🌤️ ប្រុងប្រយ័ត្ន</p>
+    <p class="num" id="numText"></p>
+    <div class="gauge">
+      <div class="gauge-fill" id="gaugeFill"></div>
+      <div class="marker" id="marker" style="left:50%"></div>
+    </div>
+    <div class="labels">
+      <span>&lt;90</span><span>90</span><span>100</span><span>110</span><span>130+</span>
+    </div>
+    <p class="advice" id="adviceText"></p>
+    <div class="vent-note" id="ventNote"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-formula" id="formulaLine">
+      <code>HI = 🌡️ + 💧</code> &nbsp;•&nbsp; <code>EHI = (🌡️ + 💧) − (💨 × 5)</code>
+    </p>
+    <p class="footer-note" id="footerNoteText">
+      Note: This is a simplified rule of thumb. Always observe actual flock behavior and adjust management accordingly.
+    </p>
+
+    <div class="footer-credits">
+      <div class="creator">
+        <span id="createdByText">Created by</span> <b>Roat Ag</b> <span class="heart">❤</span> <span id="yearText">@2026</span>
+      </div>
+      <div class="ai-badge">
+        <span class="ai-icon">🤖</span>
+        <span id="poweredByText">Powered by</span> <b>Qwen AI</b>
+      </div>
+      <div class="footer-views">
+        <span class="eye-icon">👁️</span>
+        <span id="viewsLabelText">Views:</span>
+        <span class="count" id="viewCount">—</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  const el = id => document.getElementById(id);
+  const temp = el('temp'), rh = el('rh'), vel = el('vel'), birdTypeSelect = el('birdType');
+
+  // ========== COUNTER.DEV CONFIG ==========
+  const COUNTER_DEV_ID = 'roatag-poultry-hi';
+  // ========================================
+
+  const I18N = {
+    kh: {
+      title:'🌡️ សន្ទស្សន៍កម្ដៅក្នុងដ្ឋានមាន់',
+      sub:'🌡️ សីតុណ្ហភាព + 💧 សំណើម − 💨 ខ្យល់',
+      coldWarn:'❄️ សីតុណ្ហភាពទាបជាង 20°C។ ស្ត្រេសកម្ដៅគឺកម្រកើតមាន ប៉ុន្តែត្រូវតាមដាន 💧 សំណើម សម្រាប់គ្រឿងគេង និងបញ្ហាផ្លូវដកដង្ហើម។',
+      lowAirWarn:'⚙️ ល្បឿនខ្យល់ទាបពេក (&lt; 0.3 m/s)។ សូមពិនិត្យកង្ហារ និងប្រភពភ្លើង! ល្បឿននេះសមស្របតែសម្រាប់កូនមាន់អាយុក្រោម ១ សប្តាហ៍ប៉ុណ្ណោះ។ បើមាន់អាយុលើសពីនេះ សូមបង្កើនខ្យល់ជាបន្ទាន់។',
+      conditions:'ស្ថានភាពក្នុងដ្ឋាន',
+      birdType:'ប្រភេទមាន់',
+      optBroiler:'មាន់សាច់ (Broiler)',
+      optPullet:'មាន់ស្រីពង (Pullet)',
+      optYellowBroiler:'មាន់បីសាសន៍ (Yellow Broiler)',
+      temp:'សីតុណ្ហភាព', rh:'សំណើមធៀប', vel:'ល្បឿនខ្យល់',
+      raw:'HI ដើម (គ្មានខ្យល់)', eff:'HI ជាក់ស្តែង',
+      ventNone:'💨 គ្មានខ្យល់បក់។ កង្ហារអាចបន្ថយស្ត្រេសបាន <b>រហូតដល់ 35 ពិន្ទុ</b>។',
+      ventOn:(n)=>'💨 ការពង្រីកខ្យល់កំពុងបន្ថយស្ត្រេសបាន <b>'+n+' ពិន្ទុ</b>។',
+      footerNote:'ចំណាំ៖ នេះគ្រាន់តែជាការគណនាប៉ាន់ស្មានប៉ុណ្ណោះ។ សូមសង្កេតមើលឥរិយាបថជាក់ស្តែងរបស់ហ្វូងមាន់ និងកែតម្រូវការគ្រប់គ្រងឱ្យបានត្រឹមត្រូវ។',
+      createdBy:'បង្កើតដោយ',
+      poweredBy:'ដំណើរការដោយ',
+      views:'ការមើល',
+      broilerTiers:[
+        {icon:'❄️', name:'មានផាសុកភាព', advice:'ហ្វូងមាន់សាច់មានផាសុកភាពល្អ។ រក្សាការពង្រីកខ្យល់ ចំណី និងទឹកតាមធម្មតា។'},
+        {icon:'🌤️', name:'ប្រុងប្រយ័ត្ន', advice:'មាន់សាច់កំពុងក្ដៅឡើងៗ។ បង្កើនការពង្រីកខ្យល់ / បើកវាំងនន។ តាមដានសញ្ញាដកដង្ហើមហួតដំបូង។'},
+        {icon:'🔥', name:'ស្ត្រេសកម្ដៅ', advice:'មាន់សាច់មានស្ត្រេសកម្ដៅ។ ដំណើរការកង្ហារ tunnel ល្បឿនខ្ពស់ ប្រើ fogger លុះត្រាតែ 💧 < 70% និងផ្តល់អេឡិចត្រូលីត។ ការស៊ីចំណីអាចធ្លាក់ចុះ។'},
+        {icon:'🌋', name:'ស្ត្រេសកម្ដៅធ្ងន់ធ្ងរ', advice:'គ្រោះថ្នាក់ — ស្ត្រេសកម្ដៅធ្ងន់ធ្ងរសម្រាប់មាន់សាច់។ កង្ហារពេញលេញ ស្រោចដំបូលដើម្បីបន្ថយកម្ដៅ។ ហានិភ័យស្លាប់ខ្ពស់ណាស់។ សូមធ្វើសកម្មភាពភ្លាមៗ។'}
+      ],
+      pulletTiers:[
+        {icon:'❄️', name:'មានផាសុកភាព', advice:'មាន់មានផាសុកភាពល្អ។ រក្សាការពង្រីកខ្យល់តាមធម្មតា។'},
+        {icon:'🌤️', name:'ប្រុងប្រយ័ត្ន', advice:'មាន់ចាប់ផ្តើមក្ដៅ។ បង្កើនល្បឿនខ្យល់។ កុំឱ្យក្ដៅពេក ព្រោះវានឹងធ្វើឱ្យយឺតយ៉ាវក្នុងការលូតលាស់ និងដាក់ពង។'},
+        {icon:'🔥', name:'ស្ត្រេសកម្ដៅ', advice:'ស្ត្រេសកម្ដៅនឹងធ្វើឱ្យមាន់មានទម្ងន់មិនស្មើគ្នា និងពន្យារពេលដាក់ពង។ បង្កើនកង្ហារ និងផ្តល់អេឡិចត្រូលីត។'},
+        {icon:'🌋', name:'ស្ត្រេសកម្ដៅធ្ងន់ធ្ងរ', advice:'គ្រោះថ្នាក់ — ស្ត្រេសកម្ដៅធ្ងន់ធ្ងរ។ កង្ហារពេញលេញ ស្រោចដំបូល។ កម្ដៅខ្លាំងនឹងធ្វើឱ្យប៉ះពាល់ដល់ផលិតភាពពងនៅពេលអនាគត។'}
+      ]
+    },
+    en: {
+      title:'🌡️ Poultry House Heat Index',
+      sub:'🌡️ Temperature + 💧 Humidity − 💨 Airflow',
+      coldWarn:'❄️ Temperature is below 20°C. Heat stress is unlikely, but watch 💧 humidity for litter & respiratory issues.',
+      lowAirWarn:'⚙️ Air speed is too low (&lt; 0.3 m/s). Check fans and electricity! This speed is only suitable for chicks under 1 week old. If birds are older, increase ventilation immediately.',
+      conditions:'House Conditions',
+      birdType:'Bird Type',
+      optBroiler:'Broiler (Meat)',
+      optPullet:'Pullet (Layer)',
+      optYellowBroiler:'Yellow Broiler',
+      temp:'Temperature', rh:'Relative Humidity', vel:'Air Velocity',
+      raw:'Raw HI (no wind)', eff:'Effective HI',
+      ventNone:'💨 No air movement. Fans can lower perceived stress by <b>up to 35 points</b>.',
+      ventOn:(n)=>'💨 Ventilation is reducing perceived stress by <b>'+n+' points</b>.',
+      footerNote:'Note: This is a simplified rule of thumb. Always observe actual flock behavior and adjust management accordingly.',
+      createdBy:'Created by',
+      poweredBy:'Powered by',
+      views:'Views',
+      broilerTiers:[
+        {icon:'❄️', name:'Comfortable', advice:'Broilers are comfortable. Keep normal ventilation, feed and water as usual.'},
+        {icon:'🌤️', name:'Alert', advice:'Broilers are warming up. Increase 💨 ventilation / open curtains. Watch for the first signs of panting.'},
+        {icon:'🔥', name:'Heat Stress', advice:'Heat stress present. Run tunnel fans at high speed, add foggers ONLY if 💧 < 70%, give electrolytes. Feed intake will drop.'},
+        {icon:'🌋', name:'Severe Heat Stress', advice:'DANGER for broilers — severe heat stress. Max 💨 fans, wet the roof. Mortality risk is very high. Act immediately.'}
+      ],
+      pulletTiers:[
+        {icon:'❄️', name:'Comfortable', advice:'Birds are comfortable. Keep normal ventilation.'},
+        {icon:'🌤️', name:'Alert', advice:'Birds are getting warm. Increase air speed. Avoid excessive heat to prevent delayed maturity.'},
+        {icon:'🔥', name:'Heat Stress', advice:'Heat stress will cause uneven flock weight and delay egg production. Increase fans and provide electrolytes.'},
+        {icon:'🌋', name:'Severe Heat Stress', advice:'DANGER — severe heat stress. Max fans, wet the roof. Extreme heat will permanently reduce future egg production.'}
+      ]
+    }
+  };
+
+  let lang = 'kh';
+  let lastTier = null;
+
+  function haptic(type){ try{ tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(type); }catch(e){} }
+
+  /* ---------- COUNTER.DEV VIEW COUNTER ---------- */
+  async function loadViewCount(){
+    const countEl = el('viewCount');
+    try {
+      const res = await fetch(`https://counter.dev/api/stats?account=${COUNTER_DEV_ID}&period=total`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.visitors && data.visitors.total) {
+          countEl.textContent = data.visitors.total.toLocaleString();
+          return;
+        }
+      }
+    } catch (err) {
+      console.log('counter.dev API not available, using fallback');
+    }
+    countEl.innerHTML = `<a href="https://counter.dev/dashboard?id=${COUNTER_DEV_ID}" target="_blank" style="color:#94a3b8; text-decoration:none;">counter.dev</a>`;
+  }
+
+  function applyStatic(){
+    const t = I18N[lang];
+    el('appTitle').textContent = t.title;
+    el('appSub').textContent   = t.sub;
+    el('coldWarn').innerHTML   = t.coldWarn;
+    el('lowAirWarn').innerHTML = t.lowAirWarn;
+    el('secConditions').textContent = t.conditions;
+    el('lblBirdType').textContent = t.birdType;
+    el('optBroiler').textContent = t.optBroiler;
+    el('optPullet').textContent = t.optPullet;
+    el('optYellowBroiler').textContent = t.optYellowBroiler;
+    el('lblTemp').textContent  = t.temp;
+    el('lblRh').textContent    = t.rh;
+    el('lblVel').textContent   = t.vel;
+    el('footerNoteText').textContent = t.footerNote;
+    el('createdByText').textContent = t.createdBy;
+    el('poweredByText').textContent = t.poweredBy;
+    el('viewsLabelText').textContent = t.views + ':';
+    
+    el('btnKh').classList.toggle('active', lang==='kh');
+    el('btnEn').classList.toggle('active', lang==='en');
+    
+    document.documentElement.lang = lang;
+  }
+
+  function update(){
+    const T = parseFloat(temp.value);
+    const R = parseFloat(rh.value);
+    const V = parseFloat(vel.value);
+    const birdType = birdTypeSelect.value;
+    const t = I18N[lang];
+
+    el('tempVal').textContent = T + '°C';
+    el('rhVal').textContent   = R + '%';
+    el('velVal').textContent  = V.toFixed(1) + ' m/s';
+
+    const basic = T + R;
+    const eff   = basic - (V * 5);
+
+    el('coldWarn').classList.toggle('show', T < 20);
+    el('lowAirWarn').classList.toggle('show', V < 0.3);
+
+    const isBroiler = birdType === 'broiler';
+    const limits = isBroiler ? [90, 100, 110] : [95, 105, 115];
+    const tiers = isBroiler ? t.broilerTiers : t.pulletTiers;
+
+    let idx = 0;
+    if (eff > limits[2]) idx = 3;
+    else if (eff > limits[1]) idx = 2;
+    else if (eff > limits[0]) idx = 1;
+
+    const cur = tiers[idx];
+    const cls = ['tier-green','tier-yellow','tier-orange','tier-red'][idx];
+
+    el('condText').innerHTML = cur.icon + ' ' + cur.name;
+    el('numText').innerHTML =
+      t.raw + ': <b>' + basic.toFixed(0) + '</b> &nbsp;|&nbsp; ' +
+      t.eff + ': <b>' + eff.toFixed(0) + '</b>';
+    el('adviceText').textContent = cur.advice;
+
+    const saved = basic - eff;
+    el('ventNote').innerHTML = (V <= 0) ? t.ventNone : t.ventOn(saved.toFixed(0));
+
+    el('resultCard').className = 'card result ' + cls;
+
+    const pos = Math.max(2, Math.min(100, ((eff - 60) / (130 - 60)) * 100));
+    el('marker').style.left = pos + '%';
+    el('gaugeFill').style.width = pos + '%';
+
+    const key = lang + '|' + birdType + '|' + idx;
+    if (key !== lastTier){
+      haptic(idx === 3 ? 'heavy' : 'light');
+      lastTier = key;
+    }
+  }
+
+  el('btnKh').addEventListener('click', ()=>{ lang='kh'; applyStatic(); update(); });
+  el('btnEn').addEventListener('click', ()=>{ lang='en'; applyStatic(); update(); });
+  birdTypeSelect.addEventListener('change', update);
+  [temp, rh, vel].forEach(i => i.addEventListener('input', update));
+
+  applyStatic();
+  update();
+  loadViewCount();
+</script>
+</body>
+</html>
