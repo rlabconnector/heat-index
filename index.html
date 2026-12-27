@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 <!-- COUNTER.DEV TRACKING SCRIPT -->
-<script src="https://cdn.counter.dev/script.js" data-id="830d6c21-daf1-46b7-a749-cc7673e7cc13" data-utcoffset="7"></script>
+<script async src="https://counter.dev/track.js" data-id="830d6c21-daf1-46b7-a749-cc7673e7cc13" data-utcoffset="7"></script>
 <style>
   :root{
     --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8;
@@ -37,7 +37,6 @@
     font-family:inherit; font-size:12px; font-weight:700; padding:4px 11px; border-radius:18px; transition:.2s;}
   .lang-toggle button.active{background:#3b82f6; color:#fff;}
 
-  /* Ad Banner Styles */
   .ad-banner {
     display: block;
     margin-bottom: 14px;
@@ -46,18 +45,9 @@
     border: 1px solid #334155;
     box-shadow: var(--shadow);
     transition: transform 0.15s ease, opacity 0.15s ease;
-    position: relative;
   }
-  .ad-banner:active {
-    transform: scale(0.98);
-    opacity: 0.9;
-  }
-  .ad-banner img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-  }
+  .ad-banner:active { transform: scale(0.98); opacity: 0.9; }
+  .ad-banner img { width: 100%; height: auto; display: block; object-fit: cover; }
 
   .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
     padding:18px; margin-bottom:14px; border:1px solid #334155; transition: background .5s, border-color .5s;}
@@ -151,7 +141,6 @@
     100% { box-shadow:0 0 20px rgba(239,68,68,.3); background:rgba(239,68,68,.05); }
   }
 
-  /* Footer Styles */
   footer {
     margin-top: 20px;
     padding: 20px 10px 30px;
@@ -160,63 +149,33 @@
   }
   .footer-formula{font-size:12px; color:var(--muted); margin:0 0 14px 0;}
   .footer-formula code{background:#0f172a; padding:3px 8px; border-radius:6px; color:#e2e8f0; border:1px solid #334155;}
-  .footer-note {
-    font-size: 11px; 
-    color: #64748b; 
-    margin: 0 0 18px 0; 
-    line-height: 1.4;
-  }
-  .footer-credits {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 12px;
-    color: #64748b;
-  }
-  .footer-credits .creator {
-    color: #94a3b8;
-    font-weight: 600;
-  }
-  .footer-credits .heart {
-    color: #ef4444;
-    display: inline-block;
-    animation: heartbeat 1.5s ease-in-out infinite;
-  }
+  .footer-note { font-size: 11px; color: #64748b; margin: 0 0 18px 0; line-height: 1.4; }
+  .footer-credits { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #64748b; }
+  .footer-credits .creator { color: #94a3b8; font-weight: 600; }
+  .footer-credits .heart { color: #ef4444; display: inline-block; animation: heartbeat 1.5s ease-in-out infinite; }
   .footer-credits .ai-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 11px;
-    color: #94a3b8;
-    width: fit-content;
-    margin: 0 auto;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #1e293b; border: 1px solid #334155;
+    padding: 3px 10px; border-radius: 12px;
+    font-size: 11px; color: #94a3b8;
+    width: fit-content; margin: 0 auto;
   }
-  .footer-credits .ai-badge .ai-icon {
-    font-size: 13px;
-  }
+  .footer-credits .ai-badge .ai-icon { font-size: 13px; }
   .footer-views {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    padding: 4px 12px;
-    border-radius: 14px;
-    font-size: 11px;
-    color: #94a3b8;
-    margin-top: 8px;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #1e293b; border: 1px solid #334155;
+    padding: 4px 12px; border-radius: 14px;
+    font-size: 11px; color: #94a3b8; margin-top: 8px;
   }
-  .footer-views .count {
-    font-weight: 700;
-    color: #e2e8f0;
-    min-width: 24px;
-  }
-  .footer-views .eye-icon {
-    font-size: 13px;
+  .footer-views .count { font-weight: 700; color: #e2e8f0; min-width: 24px; }
+  .footer-views .eye-icon { font-size: 13px; }
+  /* Counter.dev badge image styling */
+  .counter-badge-img {
+    height: 18px;
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+    filter: brightness(0) invert(1); /* Make it match dark theme */
   }
   @keyframes heartbeat {
     0%, 100% { transform: scale(1); }
@@ -238,7 +197,6 @@
     <p id="appSub">🌡️ សីតុណ្ហភាព + 💧 សំណើម − 💨 ខ្យល់</p>
   </header>
 
-  <!-- AD BANNER -->
   <a href="https://tiktok.com/@roat.ag" target="_blank" rel="noopener noreferrer" class="ad-banner">
     <img src="ads_roatag.png" alt="Follow Roat Ag on TikTok" />
   </a>
@@ -284,7 +242,6 @@
     <div class="vent-note" id="ventNote"></div>
   </div>
 
-  <!-- FOOTER -->
   <footer>
     <p class="footer-formula" id="formulaLine">
       <code>HI = 🌡️ + 💧</code> &nbsp;•&nbsp; <code>EHI = (🌡️ + 💧) − (💨 × 5)</code>
@@ -304,7 +261,12 @@
       <div class="footer-views">
         <span class="eye-icon">👁️</span>
         <span id="viewsLabelText">Views:</span>
-        <span class="count" id="viewCount">—</span>
+        <!-- Counter.dev badge image - shows live count -->
+        <img class="counter-badge-img" 
+             src="https://counter.dev/badge?account=830d6c21-daf1-46b7-a749-cc7673e7cc13&style=simple" 
+             alt="View Count"
+             onerror="this.style.display='none'; document.getElementById('viewFallback').style.display='inline';" />
+        <span id="viewFallback" style="display:none; font-weight:700; color:#e2e8f0;">counter.dev</span>
       </div>
     </div>
   </footer>
@@ -317,10 +279,6 @@
   const el = id => document.getElementById(id);
   const temp = el('temp'), rh = el('rh'), vel = el('vel'), birdTypeSelect = el('birdType');
 
-  // ========== COUNTER.DEV CONFIG ==========
-  const COUNTER_DEV_ID = '830d6c21-daf1-46b7-a749-cc7673e7cc13';
-  // ========================================
-
   const I18N = {
     kh: {
       title:'សន្ទស្សន៍កម្ដៅក្នុងដ្ឋានមាន់',
@@ -330,7 +288,7 @@
       conditions:'ស្ថានភាពក្នុងដ្ឋាន',
       birdType:'ប្រភេទមាន់',
       optBroiler:'មាន់សាច់ (Broiler)',
-      optPullet:'មាន់ស្រីពង (Pullet)',
+      optPullet:'មាន់ពងជំទង់ (Pullet)',
       optYellowBroiler:'មាន់បីសាសន៍ (Yellow Broiler)',
       temp:'សីតុណ្ហភាព', rh:'សំណើមធៀប', vel:'ល្បឿនខ្យល់',
       raw:'HI ដើម (គ្មានខ្យល់)', eff:'HI ជាក់ស្តែង',
@@ -390,24 +348,6 @@
   let lastTier = null;
 
   function haptic(type){ try{ tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(type); }catch(e){} }
-
-  /* ---------- COUNTER.DEV VIEW COUNTER ---------- */
-  async function loadViewCount(){
-    const countEl = el('viewCount');
-    try {
-      const res = await fetch(`https://counter.dev/api/stats?account=${COUNTER_DEV_ID}&period=total`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.visitors && data.visitors.total) {
-          countEl.textContent = data.visitors.total.toLocaleString();
-          return;
-        }
-      }
-    } catch (err) {
-      console.log('counter.dev API not available, using fallback');
-    }
-    countEl.innerHTML = `<a href="https://counter.dev/dashboard?id=${COUNTER_DEV_ID}" target="_blank" style="color:#94a3b8; text-decoration:none;">counter.dev</a>`;
-  }
 
   function applyStatic(){
     const t = I18N[lang];
@@ -492,7 +432,6 @@
 
   applyStatic();
   update();
-  loadViewCount();
 </script>
 </body>
 </html>
