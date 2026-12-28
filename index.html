@@ -7,8 +7,6 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
-<!-- COUNTER.DEV TRACKING SCRIPT -->
-<script async src="https://counter.dev/track.js" data-id="830d6c21-daf1-46b7-a749-cc7673e7cc13" data-utcoffset="7"></script>
 <style>
   :root{
     --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8;
@@ -169,14 +167,6 @@
   }
   .footer-views .count { font-weight: 700; color: #e2e8f0; min-width: 24px; }
   .footer-views .eye-icon { font-size: 13px; }
-  /* Counter.dev badge image styling */
-  .counter-badge-img {
-    height: 18px;
-    width: auto;
-    display: inline-block;
-    vertical-align: middle;
-    filter: brightness(0) invert(1); /* Make it match dark theme */
-  }
   @keyframes heartbeat {
     0%, 100% { transform: scale(1); }
     25% { transform: scale(1.15); }
@@ -261,12 +251,7 @@
       <div class="footer-views">
         <span class="eye-icon">👁️</span>
         <span id="viewsLabelText">Views:</span>
-        <!-- Counter.dev badge image - shows live count -->
-        <img class="counter-badge-img" 
-             src="https://counter.dev/badge?account=830d6c21-daf1-46b7-a749-cc7673e7cc13&style=simple" 
-             alt="View Count"
-             onerror="this.style.display='none'; document.getElementById('viewFallback').style.display='inline';" />
-        <span id="viewFallback" style="display:none; font-weight:700; color:#e2e8f0;">counter.dev</span>
+        <span class="count" id="viewCount">—</span>
       </div>
     </div>
   </footer>
@@ -279,6 +264,11 @@
   const el = id => document.getElementById(id);
   const temp = el('temp'), rh = el('rh'), vel = el('vel'), birdTypeSelect = el('birdType');
 
+  // ========== COUNTAPI.XYZ CONFIG ==========
+  const COUNTER_NAMESPACE = 'roatag-poultry-hi';
+  const COUNTER_KEY = 'visits';
+  // ========================================
+
   const I18N = {
     kh: {
       title:'សន្ទស្សន៍កម្ដៅក្នុងដ្ឋានមាន់',
@@ -288,7 +278,7 @@
       conditions:'ស្ថានភាពក្នុងដ្ឋាន',
       birdType:'ប្រភេទមាន់',
       optBroiler:'មាន់សាច់ (Broiler)',
-      optPullet:'មាន់ពងជំទង់ (Pullet)',
+      optPullet:'មាន់ស្រីពង (Pullet)',
       optYellowBroiler:'មាន់បីសាសន៍ (Yellow Broiler)',
       temp:'សីតុណ្ហភាព', rh:'សំណើមធៀប', vel:'ល្បឿនខ្យល់',
       raw:'HI ដើម (គ្មានខ្យល់)', eff:'HI ជាក់ស្តែង',
@@ -348,6 +338,28 @@
   let lastTier = null;
 
   function haptic(type){ try{ tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(type); }catch(e){} }
+
+  /* ---------- COUNTAPI.XYZ VIEW COUNTER ---------- */
+  async function loadViewCount(){
+    const countEl = el('viewCount');
+    
+    // Try countapi.xyz (free, no registration, returns JSON)
+    try {
+      const res = await fetch(`https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.value === 'number') {
+          countEl.textContent = data.value.toLocaleString();
+          return;
+        }
+      }
+    } catch (err) {
+      console.log('countapi.xyz failed, using fallback');
+    }
+    
+    // Fallback: show "∞" if API fails
+    countEl.textContent = '∞';
+  }
 
   function applyStatic(){
     const t = I18N[lang];
@@ -432,6 +444,7 @@
 
   applyStatic();
   update();
+  loadViewCount();
 </script>
 </body>
 </html>
